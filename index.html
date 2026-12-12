@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nikhil Raj — Developer Portfolio</title>
+
+  <!-- Google Fonts: Inter, Plus Jakarta Sans, Caveat, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            hand: ['Caveat', 'cursive'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       1. SEMANTIC THEME VARIABLES (DARK DEFAULT + HIGH-CONTRAST LIGHT MODE)
+       ===================================================================== */
+    :root {
+      --bg-page: #090a14;
+      --bg-header: rgba(9, 10, 20, 0.78);
+      --bg-footer: rgba(8, 9, 18, 0.92);
+      --bg-hero:
+        radial-gradient(ellipse 60% 75% at 72% 45%, rgba(56, 189, 248, 0.22) 0%, rgba(124, 58, 237, 0.16) 42%, transparent 72%),
+        radial-gradient(ellipse 45% 60% at 15% 20%, rgba(124, 58, 237, 0.16) 0%, transparent 65%),
+        linear-gradient(180deg, rgba(11, 13, 26, 0.94) 0%, rgba(9, 10, 20, 0.98) 100%);
+      --bg-card: rgba(18, 21, 40, 0.88);
+      --bg-subcard: rgba(13, 16, 33, 0.92);
+      --bg-nav: rgba(16, 19, 38, 0.85);
+      --bg-input: #0d1021;
+      --bg-social: rgba(20, 24, 46, 0.85);
+      --bg-track: rgba(30, 41, 59, 0.9);
+      --border-color: rgba(139, 92, 246, 0.25);
+      --border-hover: rgba(139, 92, 246, 0.62);
+      --grid-line: rgba(139, 92, 246, 0.07);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-primary: #a78bfa;
+      --accent-secondary: #22d3ee;
+      --gradient-brand: linear-gradient(95deg, #8b5cf6 0%, #6366f1 42%, #22d3ee 100%);
+
+      --pill-bg: rgba(76, 29, 149, 0.45);
+      --pill-text: #ddd6fe;
+      --pill-border: rgba(139, 92, 246, 0.45);
+
+      --btn-outline-bg: rgba(13, 18, 36, 0.72);
+      --btn-outline-text: #f8fafc;
+      --btn-outline-border: rgba(56, 189, 248, 0.55);
+
+      --heatmap-0: rgba(30, 34, 62, 0.85);
+      --heatmap-1: #3b2375;
+      --heatmap-2: #5b21b6;
+      --heatmap-3: #7c3aed;
+      --heatmap-4: #a78bfa;
+
+      --quote-color: #f1f5f9;
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      --shadow-card-hover: 0 16px 38px -12px rgba(124, 58, 237, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    [data-theme="light"] {
+      --bg-page: #f4f6fb;
+      --bg-header: rgba(255, 255, 255, 0.88);
+      --bg-footer: rgba(255, 255, 255, 0.94);
+      --bg-hero:
+        radial-gradient(ellipse 60% 75% at 72% 45%, rgba(6, 182, 212, 0.08) 0%, rgba(124, 58, 237, 0.08) 45%, transparent 72%),
+        linear-gradient(180deg, #f8faff 0%, #f4f6fb 100%);
+      --bg-card: #ffffff;
+      --bg-subcard: #f1f5f9;
+      --bg-nav: rgba(255, 255, 255, 0.92);
+      --bg-input: #f8fafc;
+      --bg-social: #f1f5f9;
+      --bg-track: #e2e8f0;
+      --border-color: rgba(15, 23, 42, 0.1);
+      --border-hover: rgba(109, 40, 217, 0.45);
+      --grid-line: rgba(109, 40, 217, 0.05);
+
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --accent-primary: #6d28d9;
+      --accent-secondary: #0284c7;
+      --gradient-brand: linear-gradient(95deg, #6d28d9 0%, #4f46e5 45%, #0284c7 100%);
+
+      --pill-bg: rgba(109, 40, 217, 0.1);
+      --pill-text: #5b21b6;
+      --pill-border: rgba(109, 40, 217, 0.25);
+
+      --btn-outline-bg: #ffffff;
+      --btn-outline-text: #0f172a;
+      --btn-outline-border: rgba(2, 132, 199, 0.45);
+
+      --heatmap-0: #e2e8f0;
+      --heatmap-1: #ddd6fe;
+      --heatmap-2: #a78bfa;
+      --heatmap-3: #7c3aed;
+      --heatmap-4: #5b21b6;
+
+      --quote-color: #312e81;
+      --shadow-card: 0 8px 24px -8px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-card-hover: 0 14px 32px -10px rgba(109, 40, 217, 0.16), 0 2px 4px rgba(15, 23, 42, 0.05);
+    }
+
+    /* =====================================================================
+       2. BASE LAYOUT & SEMANTIC UTILITIES
+       ===================================================================== */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .cyber-grid-bg {
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    .t-primary { color: var(--text-primary); }
+    .t-secondary { color: var(--text-secondary); }
+    .t-muted { color: var(--text-muted); }
+    .t-accent { color: var(--accent-primary); }
+    .t-cyan { color: var(--accent-secondary); }
+    .t-quote { color: var(--quote-color); }
+
+    .text-neon-gradient {
+      background: var(--gradient-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* =====================================================================
+       3. COMPONENTS (HEADER, CARDS, BUTTONS, PILLS, HEATMAP, FORM ALERTS)
+       ===================================================================== */
+    .site-header {
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border-color);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .site-footer {
+      background: var(--bg-footer);
+      border-top: 1px solid var(--border-color);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-banner {
+      background: var(--bg-hero);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-pill-container {
+      background: var(--bg-nav);
+      border: 1px solid var(--border-color);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .nav-btn {
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--text-primary);
+      background: var(--pill-bg);
+    }
+
+    .nav-item-active {
+      background: linear-gradient(90deg, #6d28d9 0%, #7c3aed 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 16px rgba(109, 40, 217, 0.42);
+    }
+
+    .bento-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .bento-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .bento-subcard {
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .bento-subcard:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-secondary);
+    }
+
+    .pill-badge {
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      border: 1px solid var(--pill-border);
+    }
+
+    .btn-neon-primary {
+      background: linear-gradient(90deg, #6d28d9 0%, #7c3aed 55%, #8b5cf6 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(109, 40, 217, 0.38);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-neon-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 26px rgba(109, 40, 217, 0.55);
+      filter: brightness(1.06);
+    }
+
+    .btn-neon-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-neon-outline {
+      background: var(--btn-outline-bg);
+      border: 1px solid var(--btn-outline-border);
+      color: var(--btn-outline-text);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-neon-outline:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-secondary);
+      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.2);
+    }
+
+    .social-btn {
+      background: var(--bg-social);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .social-btn:hover {
+      border-color: var(--accent-secondary);
+      color: var(--accent-secondary);
+      transform: translateY(-2px);
+    }
+
+    .form-input {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      transition: border-color 0.2s ease;
+    }
+
+    .form-input::placeholder { color: var(--text-muted); }
+    .form-input:focus { outline: none; border-color: var(--accent-primary); }
+
+    .form-alert {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .form-alert.success {
+      display: block;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid #10b981;
+      color: var(--text-primary);
+    }
+    .form-alert.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid #ef4444;
+      color: var(--text-primary);
+    }
+
+    .progress-track { background: var(--bg-track); }
+    .progress-fill { background: linear-gradient(90deg, #7c3aed 0%, #6366f1 50%, #06b6d4 100%); }
+
+    /* Chronological 5x24 GitHub Heatmap */
+    .heatmap-grid {
+      display: grid;
+      grid-template-rows: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(24, minmax(0, 1fr));
+      grid-auto-flow: column;
+      gap: 4px;
+    }
+    .heat-cell {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 3px;
+      background-color: var(--heatmap-0);
+      transition: transform 0.15s ease;
+      cursor: pointer;
+    }
+    .heat-cell:hover {
+      transform: scale(1.25);
+      outline: 1.5px solid var(--accent-secondary);
+    }
+    .heat-cell[data-level="1"] { background-color: var(--heatmap-1); }
+    .heat-cell[data-level="2"] { background-color: var(--heatmap-2); }
+    .heat-cell[data-level="3"] { background-color: var(--heatmap-3); }
+    .heat-cell[data-level="4"] { background-color: var(--heatmap-4); }
+
+    .avatar-fade-mask {
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 78%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 78%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    /* =====================================================================
+       4. ANIMATIONS & PRINT
+       ===================================================================== */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float { animation: floatSlow 5s ease-in-out infinite; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-enter { animation: fadeSlideUp 0.25s ease-out forwards; }
+
+    @media print {
+      header, footer, .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .bento-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; background: #ffffff !important; }
+    }
+  </style>
+</head>
+<body class="cyber-grid-bg min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="site-header sticky top-0 z-50 w-full">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#home" id="brandLogo" class="font-display font-extrabold text-2xl sm:text-[26px] tracking-tight text-neon-gradient focus:outline-none" aria-label="Home">
+        &lt;NR/&gt;
+      </a>
+
+      <!-- Floating Glass Pill Navigation (Desktop) -->
+      <nav class="hidden md:flex items-center gap-1 px-2 py-1.5 rounded-full nav-pill-container" aria-label="Main Navigation">
+        <a href="#home" data-route="home" class="nav-btn flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+          Home
+        </a>
+        <a href="#about" data-route="about" class="nav-btn flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
+          About
+        </a>
+        <a href="#projects" data-route="projects" class="nav-btn flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+          Projects
+        </a>
+        <a href="#blog" data-route="blog" class="nav-btn flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          Blog
+        </a>
+        <a href="#resume" data-route="resume" class="nav-btn flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Resume
+        </a>
+        <a href="#contact" data-route="contact" class="nav-btn flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          Contact
+        </a>
+      </nav>
+
+      <!-- Right Controls: Search + Theme Toggle + Mobile Menu -->
+      <div class="flex items-center gap-3">
+        <button id="openSearchBtn" class="social-btn w-9 h-9 rounded-full flex items-center justify-center" aria-label="Search" title="Search (Ctrl+K)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/></svg>
+        </button>
+
+        <button id="themeToggle" class="relative w-14 h-7 rounded-full pill-badge p-1 flex items-center justify-between focus:outline-none" aria-label="Toggle Dark/Light Theme" title="Toggle Dark/Light Theme">
+          <span class="text-xs ml-0.5 select-none">☀️</span>
+          <span class="text-xs mr-0.5 select-none">🌙</span>
+          <span id="themeKnob" class="absolute right-1 w-5 h-5 rounded-full bg-gradient-to-tr from-violet-600 to-indigo-400 shadow transition-all duration-300"></span>
+        </button>
+
+        <button id="mobileMenuBtn" class="md:hidden social-btn w-9 h-9 rounded-lg flex items-center justify-center" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden px-4 pb-4 pt-2 border-t border-[var(--border-color)]" style="background: var(--bg-card);">
+      <div class="grid grid-cols-2 gap-2">
+        <a href="#home" data-route="home" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium text-left">Home</a>
+        <a href="#about" data-route="about" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium text-left">About</a>
+        <a href="#projects" data-route="projects" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium text-left">Projects</a>
+        <a href="#blog" data-route="blog" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium text-left">Blog</a>
+        <a href="#resume" data-route="resume" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium text-left">Resume</a>
+        <a href="#contact" data-route="contact" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium text-left">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN DYNAMIC VIEW CONTAINER -->
+  <main id="appRoot" class="flex-1 w-full"></main>
+
+  <!-- FOOTER (Rendered dynamically from data.js) -->
+  <footer id="footerRoot" class="site-footer mt-10"></footer>
+
+  <!-- QUICK SEARCH MODAL -->
+  <div id="searchModal" class="hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-start justify-center pt-20 px-4">
+    <div class="w-full max-w-xl bento-card p-5">
+      <div class="flex items-center gap-3 pb-3 border-b border-[var(--border-color)]">
+        <svg class="w-5 h-5 t-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/></svg>
+        <input id="searchInput" type="text" autocomplete="off" placeholder="Search projects, skills, or blog articles..." class="w-full bg-transparent text-sm sm:text-base t-primary placeholder-[var(--text-muted)] focus:outline-none" />
+        <button id="closeSearchBtn" class="text-xs px-2 py-1 rounded pill-badge">ESC</button>
+      </div>
+      <div id="searchResults" class="mt-3 max-h-72 overflow-y-auto space-y-1.5"></div>
+    </div>
+  </div>
+
+  <!-- INFO MODAL (Privacy / Terms / Sitemap) -->
+  <div id="infoModal" class="hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-center justify-center px-4">
+    <div class="w-full max-w-md bento-card p-6">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="infoModalTitle" class="text-lg font-bold t-primary"></h3>
+        <button onclick="closeInfoModal()" class="t-muted hover:t-primary text-xl leading-none">&times;</button>
+      </div>
+      <p id="infoModalBody" class="text-sm t-secondary leading-relaxed mb-5"></p>
+      <button onclick="closeInfoModal()" class="btn-neon-primary px-5 py-2 rounded-full text-sm font-semibold">Got it</button>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[110] hidden items-center gap-2.5 px-4 py-3 rounded-xl bento-card text-sm t-primary">
+    <span class="w-2 h-2 rounded-full bg-cyan-500"></span>
+    <span id="toastMsg">Notification</span>
+  </div>
+
+  <!-- 1. LOAD EDITABLE PORTFOLIO DATA -->
+  <script src="data.js"></script>
+
+  <!-- 2. COMBINED PORTFOLIO ENGINE -->
+  <script>
+    const D = window.PORTFOLIO_DATA;
+
+    if (!D) {
+      document.getElementById('appRoot').innerHTML = `
+        <section class="max-w-xl mx-auto px-4 py-20">
+          <div class="bento-card p-8 text-center">
+            <h1 class="font-display font-bold text-2xl t-primary mb-2">data.js not loaded</h1>
+            <p class="text-sm t-secondary">Make sure <code class="font-mono t-cyan">data.js</code> is in the same folder as <code class="font-mono t-cyan">index.html</code>.</p>
+          </div>
+        </section>`;
+      throw new Error('PORTFOLIO_DATA not found. Check that data.js is loaded.');
+    }
+
+    /* =====================================================================
+       ICON LIBRARY (Supports custom image URLs via `iconImg` OR built-in SVGs)
+       ===================================================================== */
+    const FALLBACK_AVATAR = `data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><circle cx="200" cy="145" r="78" fill="#1e2240" stroke="url(#g)" stroke-width="5"/><path d="M80 390c12-85 65-125 120-125s108 40 120 125" fill="#161930" stroke="url(#g)" stroke-width="5"/><text x="200" y="162" text-anchor="middle" fill="#e2e8f0" font-size="48" font-family="sans-serif" font-weight="bold">NR</text></svg>')}`;
+
+    const BUILTIN_ICONS = {
+      // Social icons
+      github: (cls) => `<svg class="${cls}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>`,
+      linkedin: (cls) => `<svg class="${cls}" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>`,
+      youtube: (cls) => `<svg class="${cls}" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3.02 3.02 0 00-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.56A3.02 3.02 0 00.5 6.2 31.6 31.6 0 000 12a31.6 31.6 0 00.5 5.8 3.02 3.02 0 002.12 2.14c1.88.56 9.38.56 9.38.56s7.5 0 9.38-.56a3.02 3.02 0 002.12-2.14A31.6 31.6 0 0024 12a31.6 31.6 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>`,
+      x: (cls) => `<svg class="${cls}" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
+      mail: (cls) => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>`,
+      instagram: (cls) => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>`,
+      discord: (cls) => `<svg class="${cls}" viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.2a18.3 18.3 0 0 0-5.6 0L8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9.1-.2 13.7.2 18.2a20 20 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-.9l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a13 13 0 0 1-2 .9l1.3 2.1a20 20 0 0 0 6-3c.5-5.2-.8-9.8-3.5-13.8zM8.5 15.3c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2zm7 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2z"/></svg>`,
+      telegram: (cls) => `<svg class="${cls}" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 3.6c.3-1.2-.6-2-1.7-1.6L2.4 8.9c-1.2.5-1.2 1.8-.1 2.2l4.5 1.4 1.7 5.3c.3.9 1.4 1.1 2 .4l2.5-2.6 4.7 3.5c.9.6 2 .1 2.2-.9l2-14.6z"/></svg>`,
+      globe: (cls) => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+
+      // Skill icons
+      js: (cls) => `<svg viewBox="0 0 32 32" class="${cls}"><rect width="32" height="32" rx="6" fill="#F7DF1E"/><path d="M18.9 23.6c.5.9 1.2 1.5 2.4 1.5 1 0 1.7-.5 1.7-1.2 0-.8-.7-1.1-1.8-1.6l-.6-.3c-1.8-.8-3-1.7-3-3.8 0-1.9 1.4-3.3 3.7-3.3 1.6 0 2.8.6 3.6 2l-2 1.3c-.4-.8-.9-1.1-1.6-1.1-.7 0-1.2.5-1.2 1.1 0 .8.5 1.1 1.6 1.6l.6.3c2.1.9 3.3 1.8 3.3 3.9 0 2.3-1.8 3.5-4.2 3.5-2.3 0-3.8-1.1-4.5-2.6l2-1.3zm-8.9.2c.4.7.7 1.3 1.6 1.3.8 0 1.3-.3 1.3-1.6V15h2.5v8.6c0 2.6-1.5 3.8-3.8 3.8-2 0-3.2-1-3.8-2.3l2.2-1.3z" fill="#111827"/></svg>`,
+      html: (cls) => `<svg viewBox="0 0 32 32" class="${cls}"><path fill="#E34F26" d="M5 4l2 22.5L16 29l9-2.5L27 4H5z"/><path fill="#EF652A" d="M16 27.1l7.3-2 1.7-19.3H16v21.3z"/><path fill="#FFF" d="M16 14.5h-3.9l-.3-3h4.2V8.8H9l.8 8.4H16v-2.7zm0 7.1l-3.1-.8-.2-2.2H10l.4 4.3 5.6 1.6v-2.9z"/></svg>`,
+      css: (cls) => `<svg viewBox="0 0 32 32" class="${cls}"><path fill="#1572B6" d="M5 4l2 22.5L16 29l9-2.5L27 4H5z"/><path fill="#33A9DC" d="M16 27.1l7.3-2 1.7-19.3H16v21.3z"/><path fill="#FFF" d="M16 14.5h3.9l.3-3H16V8.8h7.1l-.8 8.4H16v-2.7zm0 7.1l3.1-.8.2-2.2H22l-.4 4.3-5.6 1.6v-2.9z"/></svg>`,
+      react: (cls) => `<svg viewBox="0 0 32 32" class="${cls}"><circle cx="16" cy="16" r="2.6" fill="#06B6D4"/><g stroke="#06B6D4" stroke-width="1.6" fill="none"><ellipse cx="16" cy="16" rx="12" ry="4.8"/><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(120 16 16)"/></g></svg>`,
+      node: (cls) => `<svg viewBox="0 0 32 32" class="${cls}"><path fill="#539E43" d="M16 3L4.5 9.6v12.8L16 29l11.5-6.6V9.6L16 3z"/><text x="16" y="19.5" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">JS</text></svg>`,
+      python: (cls) => `<svg viewBox="0 0 32 32" class="${cls}"><path fill="#3776AB" d="M15.8 4c-6 0-5.6 2.6-5.6 2.6v2.7h5.8v.8H7.9S4 9.7 4 15.7s3.4 5.8 3.4 5.8h2v-2.8s-.1-3.4 3.3-3.4h5.7s3.2.1 3.2-3.1V7.2S22.1 4 15.8 4z"/><path fill="#FFD43B" d="M16.2 28c6 0 5.6-2.6 5.6-2.6v-2.7H16v-.8h8.1s3.9.4 3.9-5.6-3.4-5.8-3.4-5.8h-2v2.8s.1 3.4-3.3 3.4h-5.7s-3.2-.1-3.2 3.1v5.1S9.9 28 16.2 28z"/></svg>`,
+      git: (cls) => `<svg viewBox="0 0 24 24" class="${cls} t-primary" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.15-.02-2.09-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.96 10.96 0 015.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>`,
+      tailwind: (cls) => `<svg viewBox="0 0 32 32" class="${cls}"><path fill="#06B6D4" d="M16 8.5c-4.3 0-7 2.1-8 6.4 1.6-2.1 3.5-2.9 5.6-2.4 1.2.3 2.1 1.2 3 2.2 1.6 1.6 3.4 3.4 7.4 3.4 4.3 0 7-2.1 8-6.4-1.6 2.1-3.5 2.9-5.6 2.4-1.2-.3-2.1-1.2-3-2.2-1.6-1.6-3.4-3.4-7.4-3.4zM8 18.1c-4.3 0-7 2.1-8 6.4 1.6-2.1 3.5-2.9 5.6-2.4 1.2.3 2.1 1.2 3 2.2 1.6 1.6 3.4 3.4 7.4 3.4 4.3 0 7-2.1 8-6.4-1.6 2.1-3.5 2.9-5.6 2.4-1.2-.3-2.1-1.2-3-2.2-1.6-1.6-3.4-3.4-7.4-3.4z"/></svg>`,
+
+      // Project icons
+      book: (cls) => `<svg viewBox="0 0 64 64" class="${cls}"><path d="M8 18c8-4 18-3 24 2v28c-6-5-16-6-24-2V18z" fill="#f59e0b"/><path d="M56 18c-8-4-18-3-24 2v28c6-5 16-6 24-2V18z" fill="#10b981"/><path d="M32 20v28" stroke="#0f172a" stroke-width="2.5"/></svg>`,
+      chat: (cls) => `<svg viewBox="0 0 64 64" class="${cls}"><path d="M28 16c-11 0-19 6.5-19 14.5 0 4.3 2.3 8.1 6 10.7L13 48l7.5-3.4c2.3.7 4.9 1.1 7.5 1.1 11 0 19-6.5 19-14.5S39 16 28 16z" fill="#38bdf8"/><path d="M44 26c6.8 1.2 11 5.6 11 11 0 3.2-1.7 6.1-4.5 8.1L52 50l-5.6-2.5c-1.8.5-3.8.8-5.9.8-5.8 0-10.7-2.6-13.1-6.5 9.8-.5 17.6-6.2 17.6-13.8 0-.7-.4-1.4-1-2z" fill="#6366f1" opacity="0.92"/><circle cx="21" cy="30.5" r="2.2" fill="#0f172a"/><circle cx="28" cy="30.5" r="2.2" fill="#0f172a"/><circle cx="35" cy="30.5" r="2.2" fill="#0f172a"/></svg>`,
+      planner: (cls) => `<svg viewBox="0 0 64 64" class="${cls}"><rect x="14" y="14" width="36" height="38" rx="8" fill="#06b6d4"/><rect x="23" y="10" width="18" height="8" rx="4" fill="#0284c7"/><path d="M23 34l6 6 13-13" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      link: (cls) => `<svg viewBox="0 0 64 64" class="${cls}"><rect x="10" y="12" width="44" height="40" rx="12" fill="#7c3aed" opacity="0.22"/><path d="M26 38l12-12M21 33l-3 3a7 7 0 0 0 10 10l3-3M43 31l3-3a7 7 0 0 0-10-10l-3 3" stroke="#a78bfa" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+      code: (cls) => `<svg viewBox="0 0 64 64" class="${cls}"><rect x="10" y="12" width="44" height="40" rx="10" fill="#7c3aed" opacity="0.2"/><path d="M24 24l-8 8 8 8M40 24l8 8-8 8M35 20l-6 24" stroke="#a78bfa" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`,
+      rocket: (cls) => `<svg viewBox="0 0 64 64" class="${cls}"><path d="M32 8c10 8 14 20 12 34l-12-6-12 6C18 28 22 16 32 8z" fill="#38bdf8"/><circle cx="32" cy="26" r="4.5" fill="#0f172a"/><path d="M24 44l8 12 8-12" fill="#f59e0b"/></svg>`,
+      shield: (cls) => `<svg viewBox="0 0 64 64" class="${cls}"><path d="M32 8l20 8v15c0 12-8.5 21.5-20 25-11.5-3.5-20-13-20-25V16l20-8z" fill="#7c3aed" opacity="0.25" stroke="#a78bfa" stroke-width="3"/><path d="M24 32l6 6 11-12" stroke="#22d3ee" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    };
+
+    function renderIcon(item, fallbackKey = 'globe', sizeClass = 'w-5 h-5') {
+      const imgUrl = (item.iconImg || '').trim();
+      if (imgUrl) {
+        return `<img src="${imgUrl}" alt="${item.name || item.title || 'icon'}" loading="lazy" class="${sizeClass} object-contain rounded" />`;
+      }
+      const key = (item.icon || '').trim();
+      if (key.startsWith('http') || key.startsWith('./') || key.startsWith('/') || key.startsWith('data:image')) {
+        return `<img src="${key}" alt="${item.name || item.title || 'icon'}" loading="lazy" class="${sizeClass} object-contain rounded" />`;
+      }
+      if (BUILTIN_ICONS[key]) return BUILTIN_ICONS[key](sizeClass);
+      if (key) return `<span class="text-xl leading-none select-none">${key}</span>`;
+      const fallback = BUILTIN_ICONS[fallbackKey] || BUILTIN_ICONS.globe;
+      return fallback(sizeClass);
+    }
+
+    function renderSocialButtons(btnClass = 'w-10 h-10 rounded-xl', iconClass = 'w-4 h-4') {
+      return (D.socials || []).map(s => {
+        const isMailto = (s.url || '').startsWith('mailto:');
+        const targetAttrs = isMailto ? '' : 'target="_blank" rel="noopener noreferrer"';
+        return `
+          <a href="${s.url}" ${targetAttrs} class="social-btn ${btnClass} flex items-center justify-center" title="${s.name}" aria-label="${s.name}">
+            ${renderIcon(s, 'globe', iconClass)}
+          </a>
+        `;
+      }).join('');
+    }
+
+    /* =====================================================================
+       GITHUB HEATMAP ENGINE (Live API + Manual `commitsByDate` Fallback)
+       ===================================================================== */
+    let cachedGithubDays = null;
+    let cachedLiveCommitTotal = null;
+    let cachedLiveRepoCount = null;
+
+    function levelFromCount(count) {
+      if (!count || count <= 0) return 0;
+      if (count <= 2) return 1;
+      if (count <= 5) return 2;
+      if (count <= 9) return 3;
+      return 4;
+    }
+
+    function buildManualDays() {
+      const map = (D.github && D.github.commitsByDate) || {};
+      const days = [];
+      const today = new Date();
+      for (let i = 119; i >= 0; i--) {
+        const dt = new Date(today);
+        dt.setDate(today.getDate() - i * 3);
+        const iso = dt.toISOString().slice(0, 10);
+        let count = map[iso] || 0;
+        if (!count) {
+          for (let offset = -1; offset <= 1; offset++) {
+            const alt = new Date(dt);
+            alt.setDate(dt.getDate() + offset);
+            const altIso = alt.toISOString().slice(0, 10);
+            if (map[altIso]) { count = map[altIso]; break; }
+          }
+        }
+        days.push({ date: iso, count, level: levelFromCount(count) });
+      }
+      return days;
+    }
+
+    async function loadGithubHeatmap() {
+      const gridEl = document.getElementById('ghHeatmapGrid');
+      const statusEl = document.getElementById('ghHeatmapStatus');
+      if (!gridEl) return;
+
+      const applyLiveStatsIfEnabled = () => {
+        if (!D.github.overrideStatsWithLive) return;
+        const cEl = document.getElementById('statCommits');
+        const rEl = document.getElementById('statRepos');
+        if (cEl && cachedLiveCommitTotal !== null) cEl.textContent = cachedLiveCommitTotal + '+';
+        if (rEl && cachedLiveRepoCount !== null) rEl.textContent = cachedLiveRepoCount + '+';
+      };
+
+      const drawCells = (days, sourceLabel) => {
+        let displayDays = days;
+        if (days.length > 120) {
+          displayDays = [];
+          const step = days.length / 120;
+          for (let i = 0; i < 120; i++) {
+            const idx = Math.min(days.length - 1, Math.floor(i * step));
+            displayDays.push(days[idx]);
+          }
+        }
+        gridEl.innerHTML = displayDays.map(d => `
+          <div class="heat-cell"
+               data-level="${d.level}"
+               data-date="${d.date}"
+               data-count="${d.count}"
+               title="${d.date}: ${d.count} commit${d.count === 1 ? '' : 's'}"></div>
+        `).join('');
+
+        gridEl.querySelectorAll('.heat-cell').forEach(cell => {
+          cell.addEventListener('mouseenter', () => {
+            const dt = cell.dataset.date;
+            const ct = cell.dataset.count;
+            if (statusEl) {
+              statusEl.innerHTML = `<span><strong class="t-primary">${dt}</strong> — ${ct} commit${ct == 1 ? '' : 's'}</span><span>${sourceLabel}</span>`;
+            }
+          });
+        });
+        if (statusEl) {
+          statusEl.innerHTML = `<span>Hover any square for date &amp; commits</span><span>${sourceLabel}</span>`;
+        }
+      };
+
+      drawCells(cachedGithubDays || buildManualDays(), cachedGithubDays ? `Live • @${D.github.username}` : 'Local Data');
+      applyLiveStatsIfEnabled();
+
+      if (!D.github.liveFetch || !D.github.username || cachedGithubDays) return;
+
+      try {
+        const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(D.github.username)}?y=last`);
+        if (res.ok) {
+          const json = await res.json();
+          if (Array.isArray(json.contributions) && json.contributions.length) {
+            cachedGithubDays = json.contributions;
+            cachedLiveCommitTotal = json.total?.lastYear ?? json.contributions.reduce((a, b) => a + b.count, 0);
+            drawCells(cachedGithubDays, `Live • @${D.github.username}`);
+            applyLiveStatsIfEnabled();
+          }
+        }
+        if (D.github.overrideStatsWithLive && cachedLiveRepoCount === null) {
+          const uRes = await fetch(`https://api.github.com/users/${encodeURIComponent(D.github.username)}`);
+          if (uRes.ok) {
+            const u = await uRes.json();
+            if (typeof u.public_repos === 'number') {
+              cachedLiveRepoCount = u.public_repos;
+              applyLiveStatsIfEnabled();
+            }
+          }
+        }
+      } catch (e) {
+        // Keep local commitsByDate silently when offline
+      }
+    }
+
+    /* =====================================================================
+       PAGE VIEWS (iam.html Visual Design + data.js Content Engine)
+       ===================================================================== */
+    function renderHomeView() {
+      const p = D.profile;
+      const featured = D.projects.filter(item => item.featured).slice(0, 3);
+      const quoteHtml = (p.handwrittenQuote || '').replace(/\n/g, '<br/>');
+      const resumeHref = D.resume.pdfUrl || '#resume';
+      const resumeTarget = D.resume.pdfUrl ? 'target="_blank" rel="noopener noreferrer"' : '';
+
+      return `
+        <div class="view-enter">
+          <!-- HERO SECTION -->
+          <section class="hero-banner relative overflow-hidden">
+            <svg class="pointer-events-none absolute right-[5%] top-[8%] w-[520px] h-[340px] opacity-80 hidden sm:block" viewBox="0 0 520 340" fill="none">
+              <defs>
+                <linearGradient id="orbitGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#8b5cf6"/>
+                  <stop offset="50%" stop-color="#38bdf8"/>
+                  <stop offset="100%" stop-color="#06b6d4"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="265" cy="175" rx="185" ry="62" transform="rotate(-14 265 175)" stroke="url(#orbitGrad)" stroke-width="3" opacity="0.85"/>
+              <ellipse cx="265" cy="175" rx="220" ry="78" transform="rotate(-14 265 175)" stroke="url(#orbitGrad)" stroke-width="1" opacity="0.35"/>
+            </svg>
+
+            <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-0 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end relative z-10">
+              <!-- Left Content -->
+              <div class="lg:col-span-7 pb-8 lg:pb-10">
+                <div class="inline-flex items-center px-3.5 py-1.5 rounded-full pill-badge text-xs sm:text-sm font-medium mb-5">
+                  🚀 ${p.topLeftBadge}
+                </div>
+
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[58px] leading-[1.08] tracking-tight mb-3">
+                  <span class="t-primary">${p.greeting} </span>
+                  <span class="text-neon-gradient">${p.name}</span>
+                </h1>
+
+                <p class="text-base sm:text-xl font-semibold t-secondary mb-4">${p.roles}</p>
+                <p class="text-sm sm:text-[15px] t-secondary max-w-xl leading-relaxed mb-7">${p.bio}</p>
+
+                <div class="flex flex-wrap items-center gap-3.5 mb-6">
+                    <a href="#contact" class="btn-neon-outline inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-sm font-semibold">
+                    <span>${p.secondaryctaText}</span>
+                    <span>↗</span>
+                  </a>
+                  <a href="#projects" class="btn-neon-primary inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-sm font-semibold">
+                    <span class="font-mono text-xs">&lt;/&gt;</span>
+                    <span>${p.primaryCtaText}</span>
+                    <span>→</span>
+                  </a>
+                  
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                  ${renderSocialButtons('w-10 h-10 rounded-xl', 'w-4 h-4')}
+                </div>
+              </div>
+
+              <!-- Right Content: Badge + Fade-Masked Avatar + Handwritten Quote -->
+              <div class="lg:col-span-5 relative flex flex-col items-center lg:items-end justify-end min-h-[320px] sm:min-h-[380px]">
+                <div class="lg:absolute lg:top-0 lg:right-0 mb-4 lg:mb-0 inline-flex items-center px-4 py-2 rounded-xl pill-badge text-xs sm:text-sm font-medium z-20">
+                  👑 ${p.topRightBadge}
+                </div>
+
+                <div class="relative flex items-end justify-center w-full">
+                  <div class="relative z-10 w-[260px] sm:w-[320px] lg:w-[350px] mr-0 lg:mr-14">
+                    <img src="${p.avatarUrl}" alt="${p.name}" onerror="this.onerror=null; this.src='${FALLBACK_AVATAR}';" class="w-full h-auto object-contain avatar-fade-mask" />
+                  </div>
+
+                  <div class="hidden sm:block absolute right-0 bottom-20 z-20 text-right select-none animate-float">
+                    <p class="font-hand text-3xl lg:text-[34px] leading-tight t-quote -rotate-6">
+                      ${quoteHtml}
+                    </p>
+                    <svg class="w-32 h-5 ml-auto -mt-1" viewBox="0 0 140 24" fill="none">
+                      <path d="M8 18C42 6 96 4 132 10" stroke="url(#swooshGrad)" stroke-width="3" stroke-linecap="round"/>
+                      <defs>
+                        <linearGradient id="swooshGrad" x1="0" y1="0" x2="140" y2="0" gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#7c3aed"/>
+                          <stop offset="1" stop-color="#06b6d4"/>
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6-CARD BENTO GRID -->
+          <section class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+            <!-- Row 1: About Me | Featured Projects | Skills -->
+            <div class="grid grid-cols-1 lg:grid-cols-[28fr_44fr_28fr] gap-5">
+              <!-- Card 1: About Me -->
+              <article class="bento-card p-6 relative overflow-hidden flex flex-col justify-between">
+                <svg class="absolute top-4 right-4 w-16 h-16 opacity-75 pointer-events-none" viewBox="0 0 80 80" fill="none">
+                  <ellipse cx="40" cy="40" rx="28" ry="11" stroke="#8b5cf6" stroke-width="1.6"/>
+                  <ellipse cx="40" cy="40" rx="28" ry="11" transform="rotate(60 40 40)" stroke="#6366f1" stroke-width="1.6"/>
+                  <ellipse cx="40" cy="40" rx="28" ry="11" transform="rotate(120 40 40)" stroke="#06b6d4" stroke-width="1.6"/>
+                  <circle cx="40" cy="40" r="3.5" fill="#8b5cf6"/>
+                </svg>
+                <div>
+                  <div class="flex items-center gap-2.5 mb-4">
+                    <span class="t-accent text-lg">👤</span>
+                    <h2 class="font-display font-bold text-lg t-primary">About Me</h2>
+                  </div>
+                  <p class="text-[13.5px] leading-relaxed t-secondary pr-4 mb-6">${p.aboutShort}</p>
+                </div>
+                <div>
+                  <a href="#about" class="btn-neon-outline inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs sm:text-sm font-medium">
+                    <span>Know More</span><span>→</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- Card 2: Featured Projects -->
+              <article class="bento-card p-6 flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-2.5">
+                    <span class="t-accent text-lg">❖</span>
+                    <h2 class="font-display font-bold text-lg t-primary">Featured Projects</h2>
+                  </div>
+                  <a href="#projects" class="text-xs sm:text-sm font-medium t-accent hover:underline">View All →</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 flex-1">
+                  ${featured.map(proj => `
+                    <a href="#project/${proj.id}" class="bento-subcard p-4 text-center relative flex flex-col items-center justify-center group focus:outline-none">
+                      <div class="mb-3 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        ${renderIcon(proj, 'code', 'w-14 h-14')}
+                      </div>
+                      <h3 class="font-display font-bold text-base t-primary mb-1">${proj.title}</h3>
+                      <p class="text-[11.5px] t-muted">${proj.tagline}</p>
+                      <span class="absolute bottom-2.5 right-2.5 text-xs t-muted group-hover:t-cyan">↗</span>
+                    </a>
+                  `).join('')}
+                </div>
+              </article>
+
+              <!-- Card 3: Skills & Technologies -->
+              <article class="bento-card p-6 flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-2.5">
+                    <span class="t-accent text-lg">⚙️</span>
+                    <h2 class="font-display font-bold text-lg t-primary">Skills &amp; Technologies</h2>
+                  </div>
+                  ${D.skills.length > 8 ? `<a href="#about" class="text-xs font-medium t-accent hover:underline">+${D.skills.length - 8}</a>` : ''}
+                </div>
+                <div class="grid grid-cols-4 gap-2.5">
+                  ${D.skills.slice(0, 8).map(s => `
+                    <div class="bento-subcard py-2.5 px-1.5 flex flex-col items-center justify-center gap-1.5 text-center" title="${s.name}">
+                      ${renderIcon(s, 'code', 'w-7 h-7')}
+                      <span class="text-[10.5px] font-medium t-secondary leading-tight truncate w-full">${s.name}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </article>
+            </div>
+
+            <!-- Row 2: GitHub Activity | Currently Learning | Get In Touch -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+              <!-- Card 4: GitHub Activity -->
+              <article class="bento-card p-6 flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-2.5">
+                    <span class="t-primary">${BUILTIN_ICONS.github('w-5 h-5')}</span>
+                    <h2 class="font-display font-bold text-lg t-primary">GitHub Activity</h2>
+                  </div>
+                  <a href="${D.github.profileUrl}" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-medium t-accent hover:underline">View Profile →</a>
+                </div>
+                <div class="grid grid-cols-3 divide-x divide-[var(--border-color)] text-center mb-4">
+                  <div class="px-2"><div id="statCommits" class="font-display font-extrabold text-xl t-primary">${D.github.stats.commits}</div><div class="text-[11px] t-muted">Commits</div></div>
+                  <div class="px-2"><div id="statRepos" class="font-display font-extrabold text-xl t-primary">${D.github.stats.repositories}</div><div class="text-[11px] t-muted">Repositories</div></div>
+                  <div class="px-2"><div id="statStars" class="font-display font-extrabold text-xl t-primary">${D.github.stats.totalStars}</div><div class="text-[11px] t-muted">Total Stars</div></div>
+                </div>
+                <div class="mt-auto">
+                  <div id="ghHeatmapGrid" class="heatmap-grid"></div>
+                  <div class="flex items-center justify-between text-[10px] t-muted mt-2">
+                    <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+                    <span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+                  </div>
+                  <div id="ghHeatmapStatus" class="flex items-center justify-between text-[11px] t-muted mt-2 min-h-[16px]"></div>
+                </div>
+              </article>
+
+              <!-- Card 5: Currently Learning -->
+              <article class="bento-card p-6 flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-5">
+                  <div class="flex items-center gap-2.5">
+                    <span class="text-amber-500 text-lg">⚡</span>
+                    <h2 class="font-display font-bold text-lg t-primary">Currently Learning</h2>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold pill-badge">${D.learning.badge}</span>
+                </div>
+                <div class="space-y-4 my-auto">
+                  ${D.learning.items.map(item => `
+                    <div>
+                      <div class="flex items-center justify-between text-xs sm:text-[13px] mb-1.5 gap-2">
+                        <span class="t-secondary font-medium">${item.title}</span>
+                        <span class="t-primary font-mono font-semibold">${item.progress}%</span>
+                      </div>
+                      <div class="w-full h-2 rounded-full progress-track overflow-hidden">
+                        <div class="h-full rounded-full progress-fill" style="width: ${item.progress}%"></div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </article>
+
+              <!-- Card 6: Get In Touch -->
+              <article class="bento-card p-6 relative overflow-hidden flex flex-col justify-between">
+                <div class="relative z-10 max-w-[68%]">
+                  <div class="flex items-center gap-2.5 mb-3">
+                    <span class="t-accent text-lg">✉️</span>
+                    <h2 class="font-display font-bold text-lg t-primary">${D.contact.heading}</h2>
+                  </div>
+                  <p class="text-[13.5px] t-secondary leading-relaxed mb-6">${D.contact.subtitle}</p>
+                  <a href="#contact" class="btn-neon-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold">
+                    <span>Contact Me</span><span>→</span>
+                  </a>
+                </div>
+                <svg class="absolute -right-2 -bottom-2 w-40 h-36 pointer-events-none opacity-90" viewBox="0 0 180 150" fill="none">
+                  <defs>
+                    <linearGradient id="envBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+                  </defs>
+                  <ellipse cx="95" cy="82" rx="76" ry="26" transform="rotate(-24 95 82)" stroke="#8b5cf6" stroke-width="2" opacity="0.6"/>
+                  <g transform="rotate(8 95 80)">
+                    <rect x="46" y="46" width="94" height="64" rx="10" fill="url(#envBody)"/>
+                    <path d="M50 52l43 32 43-32" stroke="#1e1b4b" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                </svg>
+              </article>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderAboutView() {
+      const p = D.profile;
+      const aboutParagraphs = Array.isArray(p.aboutFull) ? p.aboutFull : [p.aboutFull];
+
+      return `
+        <section class="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6 view-enter">
+          <div class="bento-card p-6 sm:p-8 flex flex-col md:flex-row items-center gap-8">
+            <div class="w-40 h-40 rounded-2xl overflow-hidden border-2 border-[var(--border-hover)] shrink-0">
+              <img src="${p.avatarUrl}" alt="${p.name}" onerror="this.onerror=null; this.src='${FALLBACK_AVATAR}';" class="w-full h-full object-cover"/>
+            </div>
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold pill-badge mb-3">About ${p.name}</span>
+              <h1 class="font-display font-extrabold text-3xl sm:text-4xl t-primary mb-3">${p.roles}</h1>
+              <div class="space-y-3 t-secondary leading-relaxed text-sm sm:text-base">
+                ${aboutParagraphs.map(para => `<p>${para}</p>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="bento-card p-6">
+              <h2 class="font-display font-bold text-xl t-primary mb-4">Quick Facts</h2>
+              <div class="grid grid-cols-2 gap-3">
+                ${(p.highlights || []).map(h => `
+                  <div class="bento-subcard p-4">
+                    <div class="text-xs t-cyan font-semibold">${h.label}</div>
+                    <div class="font-bold text-sm t-primary mt-1">${h.value}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="bento-card p-6">
+              <h2 class="font-display font-bold text-xl t-primary mb-4">Education</h2>
+              <div class="space-y-3">
+                ${(D.resume.education || []).map(ed => `
+                  <div class="bento-subcard p-4">
+                    <div class="text-xs t-cyan font-semibold">${ed.period}</div>
+                    <div class="font-bold t-primary">${ed.school}</div>
+                    <p class="text-xs t-muted mt-1">${ed.details}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-card p-6">
+            <h2 class="font-display font-bold text-xl t-primary mb-4">All Skills &amp; Technologies (${D.skills.length})</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
+              ${D.skills.map(s => `
+                <div class="bento-subcard py-3 px-2 flex flex-col items-center justify-center gap-2 text-center" title="${s.name}">
+                  ${renderIcon(s, 'code', 'w-8 h-8')}
+                  <span class="text-xs font-medium t-secondary leading-tight">${s.name}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderProjectsView(activeCat = 'All') {
+      const categories = ['All', ...new Set(D.projects.map(p => p.category))];
+      const list = activeCat === 'All' ? D.projects : D.projects.filter(p => p.category === activeCat);
+
+      return `
+        <section class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6 view-enter">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <h1 class="font-display font-extrabold text-3xl sm:text-4xl t-primary">My <span class="text-neon-gradient">Projects</span> (${D.projects.length})</h1>
+              <p class="text-sm t-muted mt-1">Web apps, APIs, student platforms, and developer tools.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${categories.map(cat => `
+                <button onclick="window._filterProjects('${cat.replace(/'/g, "\\'")}')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition ${activeCat === cat ? 'nav-item-active border-transparent' : 'pill-badge'}">
+                  ${cat}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${list.map(p => `
+              <a href="#project/${p.id}" class="bento-card p-6 flex flex-col justify-between group">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold pill-badge">${p.category}</span>
+                    <span class="text-xs t-cyan font-medium">${p.status || ''} ↗</span>
+                  </div>
+                  <div class="my-4 flex justify-center group-hover:scale-105 transition-transform">
+                    ${renderIcon(p, 'code', 'w-14 h-14')}
+                  </div>
+                  <h2 class="font-display font-bold text-xl t-primary text-center mb-1">${p.title}</h2>
+                  <p class="text-xs t-cyan text-center mb-3">${p.tagline}</p>
+                  <p class="text-sm t-secondary leading-relaxed mb-5">${p.summary}</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border-color)]">
+                  ${(p.tech || []).map(t => `<span class="text-[11px] px-2.5 py-0.5 rounded-md pill-badge">${t}</span>`).join('')}
+                </div>
+              </a>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderProjectDetailView(id) {
+      const p = D.projects.find(item => item.id === id) || D.projects[0];
+      return `
+        <section class="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6 view-enter">
+          <a href="#projects" class="inline-block text-sm t-accent hover:underline">← Back to Projects</a>
+          <div class="bento-card p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row items-center gap-6 mb-6 pb-6 border-b border-[var(--border-color)]">
+              <div class="p-4 bento-subcard flex items-center justify-center">
+                ${renderIcon(p, 'code', 'w-14 h-14')}
+              </div>
+              <div class="text-center sm:text-left">
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2">
+                  <span class="px-3 py-0.5 rounded-full text-xs font-semibold pill-badge">${p.category}</span>
+                  ${p.status ? `<span class="px-3 py-0.5 rounded-full text-xs font-semibold pill-badge">${p.status}</span>` : ''}
+                  ${p.year ? `<span class="text-xs t-muted font-mono">${p.year}</span>` : ''}
+                </div>
+                <h1 class="font-display font-extrabold text-3xl t-primary">${p.title}</h1>
+                <p class="t-cyan text-sm font-medium mt-1">${p.tagline}</p>
+              </div>
+            </div>
+
+            <p class="t-secondary leading-relaxed mb-6">${p.summary}</p>
+
+            <h2 class="font-display font-bold text-lg t-primary mb-3">Highlights</h2>
+            <ul class="space-y-2.5 mb-6">
+              ${(p.details || []).map(f => `<li class="flex items-start gap-2.5 text-sm t-secondary"><span class="t-cyan">✦</span><span>${f}</span></li>`).join('')}
+            </ul>
+
+            <div class="flex flex-wrap gap-2 mb-8">
+              ${(p.tech || []).map(t => `<span class="px-3 py-1 rounded-lg pill-badge text-xs font-medium">${t}</span>`).join('')}
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-neon-primary px-6 py-2.5 rounded-full text-sm font-semibold">Live Preview ↗</a>` : ''}
+              ${p.repoUrl ? `<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn-neon-outline px-6 py-2.5 rounded-full text-sm font-semibold">View Source on GitHub</a>` : ''}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderBlogView(activeCat = 'All') {
+      const categories = ['All', ...new Set(D.articles.map(a => a.category))];
+      const list = activeCat === 'All' ? D.articles : D.articles.filter(a => a.category === activeCat);
+
+      return `
+        <section class="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6 view-enter">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <h1 class="font-display font-extrabold text-3xl sm:text-4xl t-primary">Developer <span class="text-neon-gradient">Blog</span> (${D.articles.length})</h1>
+              <p class="text-sm t-muted mt-1">Notes on full-stack engineering, cloud infrastructure, and learning in public.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${categories.map(cat => `
+                <button onclick="window._filterBlog('${cat.replace(/'/g, "\\'")}')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition ${activeCat === cat ? 'nav-item-active border-transparent' : 'pill-badge'}">
+                  ${cat}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            ${list.map(post => `
+              <a href="#article/${post.id}" class="bento-card p-6 flex flex-col justify-between group">
+                <div>
+                  <div class="flex items-center justify-between text-xs t-muted mb-3">
+                    <span class="px-2.5 py-0.5 rounded-full pill-badge font-medium">${post.category}</span>
+                    <span>${post.readTime}</span>
+                  </div>
+                  <h2 class="font-display font-bold text-lg t-primary group-hover:t-accent transition mb-2">${post.title}</h2>
+                  <p class="text-sm t-secondary leading-relaxed mb-4">${post.excerpt}</p>
+                </div>
+                <div class="flex items-center justify-between text-xs t-muted pt-3 border-t border-[var(--border-color)]">
+                  <span>${post.date}</span>
+                  <span class="t-accent font-semibold">Read Article →</span>
+                </div>
+              </a>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderArticleView(id) {
+      const post = D.articles.find(b => b.id === id) || D.articles[0];
+      return `
+        <section class="max-w-[820px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6 view-enter">
+          <a href="#blog" class="inline-block text-sm t-accent hover:underline">← Back to Blog</a>
+          <article class="bento-card p-6 sm:p-10">
+            <div class="flex items-center gap-3 text-xs t-muted mb-4">
+              <span class="px-2.5 py-0.5 rounded-full pill-badge font-semibold">${post.category}</span>
+              <span>${post.date}</span><span>&bull;</span><span>${post.readTime}</span>
+            </div>
+            <h1 class="font-display font-extrabold text-2xl sm:text-4xl t-primary mb-6 leading-tight">${post.title}</h1>
+            <div class="space-y-4 t-secondary leading-relaxed text-base">
+              ${(post.content || []).map(para => `<p>${para}</p>`).join('')}
+            </div>
+          </article>
+        </section>
+      `;
+    }
+
+    function renderResumeView() {
+      const p = D.profile;
+      const loc = (p.highlights || []).find(h => h.label.toLowerCase() === 'location')?.value || '';
+
+      return `
+        <section class="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6 view-enter">
+          <div class="flex flex-wrap items-center justify-between gap-4 no-print">
+            <div>
+              <h1 class="font-display font-extrabold text-3xl t-primary">Interactive <span class="text-neon-gradient">Resume</span></h1>
+              <p class="text-sm t-muted mt-1">Print or save as PDF directly from your browser.</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              ${D.resume.pdfUrl ? `<a href="${D.resume.pdfUrl}" target="_blank" rel="noopener noreferrer" class="btn-neon-primary px-6 py-2.5 rounded-full text-sm font-semibold">Download PDF ↗</a>` : ''}
+              <button onclick="window.print()" class="${D.resume.pdfUrl ? 'btn-neon-outline' : 'btn-neon-primary'} px-6 py-2.5 rounded-full text-sm font-semibold">Print / Save PDF ↗</button>
+            </div>
+          </div>
+
+          <div class="bento-card p-6 sm:p-10 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[var(--border-color)]">
+              <div>
+                <h2 class="font-display font-extrabold text-2xl t-primary">${p.name}</h2>
+                <p class="text-sm t-cyan font-medium">${p.roles}</p>
+              </div>
+              <div class="text-xs sm:text-sm t-muted sm:text-right space-y-0.5">
+                ${loc ? `<div>${loc}</div>` : ''}
+                <div>${D.contact.email}</div>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-display font-bold text-sm uppercase tracking-wider t-accent mb-2">Summary</h3>
+              <p class="text-sm t-secondary leading-relaxed">${D.resume.summary}</p>
+            </div>
+
+            <div>
+              <h3 class="font-display font-bold text-sm uppercase tracking-wider t-accent mb-3">Experience &amp; Projects</h3>
+              <div class="space-y-3">
+                ${(D.resume.experience || []).map(exp => `
+                  <div class="bento-subcard p-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <span class="font-bold t-primary">${exp.role}</span>
+                      <span class="text-xs t-cyan font-mono">${exp.period}</span>
+                    </div>
+                    <ul class="space-y-1.5 text-xs sm:text-sm t-secondary">
+                      ${(exp.bullets || []).map(b => `<li class="flex items-start gap-2"><span class="t-accent">•</span><span>${b}</span></li>`).join('')}
+                    </ul>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-display font-bold text-sm uppercase tracking-wider t-accent mb-3">Education</h3>
+              <div class="space-y-3">
+                ${(D.resume.education || []).map(ed => `
+                  <div class="bento-subcard p-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="font-bold t-primary">${ed.school}</span>
+                      <span class="text-xs t-cyan font-mono">${ed.period}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm t-secondary mt-1">${ed.details}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-display font-bold text-sm uppercase tracking-wider t-accent mb-3">Technical Skills</h3>
+              <div class="flex flex-wrap gap-2">
+                ${D.skills.map(s => `<span class="px-3 py-1 rounded-lg pill-badge text-xs font-medium">${s.name}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderContactView() {
+      const loc = (D.profile.highlights || []).find(h => h.label.toLowerCase() === 'location')?.value || 'India';
+
+      return `
+        <section class="max-w-[1040px] mx-auto px-4 sm:px-6 lg:px-8 py-10 view-enter">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 bento-card p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold pill-badge mb-3">${D.contact.heading}</span>
+                <h1 class="font-display font-extrabold text-3xl t-primary mb-3">Let’s Build Something <span class="text-neon-gradient">Awesome</span></h1>
+                <p class="text-sm t-secondary leading-relaxed mb-6">${D.contact.subtitle}</p>
+                <div class="space-y-3 text-sm mb-6">
+                  <a href="mailto:${D.contact.email}" class="bento-subcard p-4 flex items-center gap-3">
+                    <span class="text-lg">✉️</span>
+                    <div><div class="text-xs t-muted">Email</div><div class="t-primary font-medium">${D.contact.email}</div></div>
+                  </a>
+                  <div class="bento-subcard p-4 flex items-center gap-3">
+                    <span class="text-lg">📍</span>
+                    <div><div class="text-xs t-muted">Location</div><div class="t-primary font-medium">${loc}</div></div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  ${renderSocialButtons('w-10 h-10 rounded-xl', 'w-4 h-4')}
+                </div>
+              </div>
+              <div class="bento-subcard p-3.5 text-xs t-muted leading-relaxed">
+                Powered by <strong class="t-primary">Web3Forms</strong>
+              </div>
+            </div>
+
+            <form id="web3ContactForm" class="lg:col-span-7 bento-card p-6 sm:p-8 space-y-4">
+              <!-- Honeypot Spam Protection -->
+              <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="cName" class="block text-xs font-medium t-secondary mb-1.5">Your Name</label>
+                  <input id="cName" name="name" type="text" required placeholder="John Doe" class="form-input w-full px-4 py-2.5 rounded-xl text-sm"/>
+                </div>
+                <div>
+                  <label for="cEmail" class="block text-xs font-medium t-secondary mb-1.5">Email Address</label>
+                  <input id="cEmail" name="email" type="email" required placeholder="john@example.com" class="form-input w-full px-4 py-2.5 rounded-xl text-sm"/>
+                </div>
+              </div>
+              <div>
+                <label for="cSubject" class="block text-xs font-medium t-secondary mb-1.5">Subject</label>
+                <input id="cSubject" name="subject" type="text" required placeholder="Project Collaboration" class="form-input w-full px-4 py-2.5 rounded-xl text-sm"/>
+              </div>
+              <div>
+                <label for="cMessage" class="block text-xs font-medium t-secondary mb-1.5">Message</label>
+                <textarea id="cMessage" name="message" rows="5" required placeholder="Tell me about your project or say hello..." class="form-input w-full px-4 py-2.5 rounded-xl text-sm resize-none"></textarea>
+              </div>
+              <button id="cSubmitBtn" type="submit" class="btn-neon-primary w-full sm:w-auto px-7 py-3 rounded-full text-sm font-semibold">Send Message →</button>
+              <div id="cAlert" class="form-alert"></div>
+            </form>
+          </div>
+        </section>
+      `;
+    }
+
+    function wireWeb3Forms() {
+      const form = document.getElementById('web3ContactForm');
+      if (!form) return;
+      const btn = document.getElementById('cSubmitBtn');
+      const alertBox = document.getElementById('cAlert');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const key = (D.contact.web3formsAccessKey || '').trim();
+        if (!key || key === 'YOUR_WEB3FORMS_ACCESS_KEY_HERE') {
+          alertBox.className = 'form-alert error';
+          alertBox.textContent = 'Web3Forms Access Key not configured yet. Open data.js and paste your key into contact.web3formsAccessKey.';
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+        alertBox.className = 'form-alert';
+
+        const fd = new FormData(form);
+        const payload = {
+          access_key: key,
+          name: fd.get('name'),
+          email: fd.get('email'),
+          subject: `${D.contact.subjectPrefix || 'Portfolio Contact:'} ${fd.get('subject')}`,
+          message: fd.get('message'),
+          botcheck: Boolean(fd.get('botcheck')),
+        };
+
+        try {
+          const res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+          if (res.ok && data.success) {
+            alertBox.className = 'form-alert success';
+            alertBox.textContent = 'Message sent successfully! Thanks for reaching out.';
+            showToast(`Thanks ${payload.name}! Message sent.`);
+            form.reset();
+          } else {
+            alertBox.className = 'form-alert error';
+            alertBox.textContent = data.message || 'Something went wrong. Please try again.';
+          }
+        } catch (err) {
+          alertBox.className = 'form-alert error';
+          alertBox.textContent = 'Network error. Please check your connection and try again.';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Send Message →';
+        }
+      });
+    }
+
+    function renderFooter() {
+      const s = D.site;
+      document.getElementById('footerRoot').innerHTML = `
+        <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row items-center justify-between gap-5">
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 text-sm">
+            <a href="#home" class="font-display font-extrabold text-xl text-neon-gradient tracking-tight">&lt;/&gt; ${s.logoText}</a>
+            <span class="t-muted hidden sm:inline">|</span>
+            <span class="t-primary font-medium">${s.footerTagline}</span>
+            <span class="t-muted hidden sm:inline">|</span>
+            <span class="t-muted">${s.footerSubtext}</span>
+          </div>
+          <div class="flex items-center gap-5 text-xs sm:text-sm t-muted">
+            <button onclick="openInfoModal('Privacy Policy', 'This portfolio does not track or sell personal data. Contact form submissions are delivered directly via Web3Forms.')" class="hover:t-accent transition">Privacy Policy</button>
+            <button onclick="openInfoModal('Terms of Service', 'All open-source projects linked on this portfolio are governed by their respective GitHub licenses.')" class="hover:t-accent transition">Terms of Service</button>
+            <button onclick="openInfoModal('Sitemap', 'Pages: Home (#home), About (#about), Projects (#projects), Blog (#blog), Resume (#resume), and Contact (#contact).')" class="hover:t-accent transition">Sitemap</button>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <div class="flex items-center gap-2">${renderSocialButtons('w-8 h-8 rounded-full', 'w-3.5 h-3.5')}</div>
+            <span class="text-xs t-muted">${s.copyright}</span>
+            <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="social-btn w-8 h-8 rounded-full flex items-center justify-center" aria-label="Scroll to top">↑</button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       HASH ROUTER, FILTER HELPERS, THEME, SEARCH & MODALS
+       ===================================================================== */
+    window._filterProjects = (cat) => {
+      document.getElementById('appRoot').innerHTML = renderProjectsView(cat);
+    };
+    window._filterBlog = (cat) => {
+      document.getElementById('appRoot').innerHTML = renderBlogView(cat);
+    };
+
+    function renderRoute() {
+      const hash = (location.hash || '#home').replace(/^#/, '');
+      const [route, param] = hash.split('/');
+      const root = document.getElementById('appRoot');
+      document.getElementById('mobileMenu').classList.add('hidden');
+
+      const activeKey = route === 'project' ? 'projects' : route === 'article' ? 'blog' : (route || 'home');
+      document.querySelectorAll('[data-route]').forEach(link => {
+        link.classList.toggle('nav-item-active', link.getAttribute('data-route') === activeKey);
+      });
+
+      if (route === 'about') {
+        root.innerHTML = renderAboutView();
+      } else if (route === 'projects') {
+        root.innerHTML = renderProjectsView('All');
+      } else if (route === 'project') {
+        root.innerHTML = renderProjectDetailView(param);
+      } else if (route === 'blog') {
+        root.innerHTML = renderBlogView('All');
+      } else if (route === 'article') {
+        root.innerHTML = renderArticleView(param);
+      } else if (route === 'resume') {
+        root.innerHTML = renderResumeView();
+      } else if (route === 'contact') {
+        root.innerHTML = renderContactView();
+        wireWeb3Forms();
+      } else {
+        root.innerHTML = renderHomeView();
+        loadGithubHeatmap();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Theme Management
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const knob = document.getElementById('themeKnob');
+      if (theme === 'light') {
+        knob.style.right = 'auto';
+        knob.style.left = '4px';
+      } else {
+        knob.style.left = 'auto';
+        knob.style.right = '4px';
+      }
+      try { localStorage.setItem('portfolio_theme', theme); } catch (e) {}
+    }
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      showToast(next === 'light' ? 'Light theme enabled' : 'Dark neon theme enabled');
+    });
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // Search Modal
+    const searchModal = document.getElementById('searchModal');
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+
+    function openSearchModal() {
+      searchModal.classList.remove('hidden');
+      searchInput.value = '';
+      renderSearchResults('');
+      setTimeout(() => searchInput.focus(), 40);
+    }
+    function closeSearchModal() {
+      searchModal.classList.add('hidden');
+    }
+
+    function renderSearchResults(query) {
+      const q = query.trim().toLowerCase();
+      const items = [
+        ...D.projects.map(p => ({ type: 'Project', title: p.title, sub: p.tagline, hash: `#project/${p.id}` })),
+        ...D.articles.map(a => ({ type: 'Article', title: a.title, sub: a.category, hash: `#article/${a.id}` })),
+        ...D.skills.map(s => ({ type: 'Skill', title: s.name, sub: s.category || 'Technology', hash: '#about' })),
+      ].filter(item => !q || item.title.toLowerCase().includes(q) || item.sub.toLowerCase().includes(q));
+
+      if (!items.length) {
+        searchResults.innerHTML = `<p class="text-xs t-muted py-4 text-center">No matching results found.</p>`;
+        return;
+      }
+
+      searchResults.innerHTML = items.slice(0, 10).map(item => `
+        <a href="${item.hash}" onclick="closeSearchModal()" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[var(--pill-bg)] flex items-center justify-between transition">
+          <div>
+            <div class="text-sm font-medium t-primary">${item.title}</div>
+            <div class="text-xs t-muted">${item.sub}</div>
+          </div>
+          <span class="text-[11px] px-2 py-0.5 rounded pill-badge">${item.type}</span>
+        </a>
+      `).join('');
+    }
+
+    document.getElementById('openSearchBtn').addEventListener('click', openSearchModal);
+    document.getElementById('closeSearchBtn').addEventListener('click', closeSearchModal);
+    searchModal.addEventListener('click', (e) => { if (e.target === searchModal) closeSearchModal(); });
+    searchInput.addEventListener('input', (e) => renderSearchResults(e.target.value));
+
+    // Info Modal & Toast
+    const infoModal = document.getElementById('infoModal');
+    function openInfoModal(title, body) {
+      document.getElementById('infoModalTitle').textContent = title;
+      document.getElementById('infoModalBody').textContent = body;
+      infoModal.classList.remove('hidden');
+    }
+    function closeInfoModal() {
+      infoModal.classList.add('hidden');
+    }
+    infoModal.addEventListener('click', (e) => { if (e.target === infoModal) closeInfoModal(); });
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openSearchModal();
+      } else if (e.key === 'Escape') {
+        closeSearchModal();
+        closeInfoModal();
+      }
+    });
+
+    // Boot Application
+    window.addEventListener('hashchange', renderRoute);
+    window.addEventListener('DOMContentLoaded', () => {
+      document.title = D.site.title;
+      document.getElementById('brandLogo').textContent = `<${D.site.logoText}/>`;
+
+      let savedTheme = D.site.defaultTheme || 'dark';
+      try { savedTheme = localStorage.getItem('portfolio_theme') || savedTheme; } catch (e) {}
+      applyTheme(savedTheme);
+
+      renderFooter();
+      renderRoute();
+    });
+  </script>
+</body>
+</html>
