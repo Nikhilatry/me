@@ -88,7 +88,7 @@ window.PORTFOLIO_DATA = {
       title: "PCMB",
       tagline: "Study. Learn. Grow.",
       category: "Education",
-      featured: true,
+      featured: false,
       icon: "book",
       iconImg: "",
       status: "Under Development",
