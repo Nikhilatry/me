@@ -1207,11 +1207,11 @@
                 </div>
               </div>
               <div class="bento-subcard p-3.5 text-xs t-muted leading-relaxed">
-                Powered by <strong class="t-primary">Web3Forms</strong>
+                Submissions are delivered directly to <strong class="t-primary">Google Forms</strong> — no third-party limits.
               </div>
             </div>
 
-            <form id="web3ContactForm" class="lg:col-span-7 bento-card p-6 sm:p-8 space-y-4">
+            <form id="googleContactForm" class="lg:col-span-7 bento-card p-6 sm:p-8 space-y-4">
               <!-- Honeypot Spam Protection -->
               <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
 
@@ -1241,18 +1241,31 @@
       `;
     }
 
-    function wireWeb3Forms() {
-      const form = document.getElementById('web3ContactForm');
+    function wireGoogleForm() {
+      const form = document.getElementById('googleContactForm');
       if (!form) return;
       const btn = document.getElementById('cSubmitBtn');
       const alertBox = document.getElementById('cAlert');
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const key = (D.contact.web3formsAccessKey || '').trim();
-        if (!key || key === 'YOUR_WEB3FORMS_ACCESS_KEY_HERE') {
+        const gf = D.contact.googleForm || {};
+        const actionUrl = (gf.actionUrl || '').trim();
+        const fields = gf.fields || {};
+
+        if (!actionUrl || actionUrl.includes('YOUR_FORM_ID')) {
           alertBox.className = 'form-alert error';
-          alertBox.textContent = 'Web3Forms Access Key not configured yet. Open data.js and paste your key into contact.web3formsAccessKey.';
+          alertBox.textContent = 'Google Form is not configured yet. Update contact.googleForm in data.js.';
+          return;
+        }
+
+        const fd = new FormData(form);
+
+        // Silently ignore bots that check the hidden honeypot field
+        if (fd.get('botcheck')) {
+          alertBox.className = 'form-alert success';
+          alertBox.textContent = 'Message sent successfully! Thanks for reaching out.';
+          form.reset();
           return;
         }
 
@@ -1260,32 +1273,24 @@
         btn.textContent = 'Sending...';
         alertBox.className = 'form-alert';
 
-        const fd = new FormData(form);
-        const payload = {
-          access_key: key,
-          name: fd.get('name'),
-          email: fd.get('email'),
-          subject: `${D.contact.subjectPrefix || 'Portfolio Contact:'} ${fd.get('subject')}`,
-          message: fd.get('message'),
-          botcheck: Boolean(fd.get('botcheck')),
-        };
+        const params = new URLSearchParams();
+        if (fields.name) params.append(fields.name, fd.get('name') || '');
+        if (fields.email) params.append(fields.email, fd.get('email') || '');
+        if (fields.subject) params.append(fields.subject, fd.get('subject') || '');
+        if (fields.message) params.append(fields.message, fd.get('message') || '');
 
         try {
-          const res = await fetch('https://api.web3forms.com/submit', {
+          // mode: 'no-cors' sends URL-encoded data directly to Google Forms without a CORS preflight
+          await fetch(actionUrl, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify(payload),
+            mode: 'no-cors',
+            body: params,
           });
-          const data = await res.json();
-          if (res.ok && data.success) {
-            alertBox.className = 'form-alert success';
-            alertBox.textContent = 'Message sent successfully! Thanks for reaching out.';
-            showToast(`Thanks ${payload.name}! Message sent.`);
-            form.reset();
-          } else {
-            alertBox.className = 'form-alert error';
-            alertBox.textContent = data.message || 'Something went wrong. Please try again.';
-          }
+
+          alertBox.className = 'form-alert success';
+          alertBox.textContent = 'Message sent successfully! Thanks for reaching out.';
+          showToast(`Thanks ${fd.get('name')}! Message sent.`);
+          form.reset();
         } catch (err) {
           alertBox.className = 'form-alert error';
           alertBox.textContent = 'Network error. Please check your connection and try again.';
@@ -1295,6 +1300,7 @@
         }
       });
     }
+   
 
     function renderFooter() {
       const s = D.site;
@@ -1308,7 +1314,7 @@
             <span class="t-muted">${s.footerSubtext}</span>
           </div>
           <div class="flex items-center gap-5 text-xs sm:text-sm t-muted">
-            <button onclick="openInfoModal('Privacy Policy', 'This portfolio does not track or sell personal data. Contact form submissions are delivered directly via Web3Forms.')" class="hover:t-accent transition">Privacy Policy</button>
+            <button onclick="openInfoModal('Privacy Policy', 'This portfolio does not track or sell personal data. Contact form submissions are delivered directly via GoogleForm.')" class="hover:t-accent transition">Privacy Policy</button>
             <button onclick="openInfoModal('Terms of Service', 'All open-source projects linked on this portfolio are governed by their respective GitHub licenses.')" class="hover:t-accent transition">Terms of Service</button>
             <button onclick="openInfoModal('Sitemap', 'Pages: Home (#home), About (#about), Projects (#projects), Blog (#blog), Resume (#resume), and Contact (#contact).')" class="hover:t-accent transition">Sitemap</button>
           </div>
@@ -1354,9 +1360,10 @@
         root.innerHTML = renderArticleView(param);
       } else if (route === 'resume') {
         root.innerHTML = renderResumeView();
-      } else if (route === 'contact') {
+     } else if (route === 'contact') {
         root.innerHTML = renderContactView();
-        wireWeb3Forms();
+        wireGoogleForm();
+      }
       } else {
         root.innerHTML = renderHomeView();
         loadGithubHeatmap();
