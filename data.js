@@ -304,13 +304,21 @@ window.PORTFOLIO_DATA = {
     ]
   },
 
-  // 10. CONTACT & WEB3FORMS CONFIGURATION
-  // Get your free Access Key in 30 seconds at: https://web3forms.com/
+  // 10. CONTACT & GOOGLE FORMS CONFIGURATION
   contact: {
     heading: "Get In Touch",
     subtitle: "Have a project in mind or just want to say hi? Feel free to reach out!",
     email: "admin@pcmb.qzz.io",
-    web3formsAccessKey: "367b96dd-5e09-4757-8258-ab2ff7558c16", // <-- Replace with your Web3Forms Access Key
-    subjectPrefix: "Portfolio Contact:"
+    googleForm: {
+      // Paste your form URL ending with /formResponse
+      actionUrl: "https://docs.google.com/forms/d/e/1FAIpQLScYMsNJhx59yb42rUX6ISmo1z_aP0xd5JbgUddhnenHTAwO7Q/formResponse",
+      // Paste the entry.XXXXXXX IDs from your Google Form's pre-filled link
+      fields: {
+        name: "entry.637605775",
+        email: "entry.289250229",
+        subject: "entry.792037953",
+        message: "entry.1587228217"
+      }
+    }
   }
 };
