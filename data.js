@@ -153,7 +153,7 @@ window.PORTFOLIO_DATA = {
       iconImg: "",
       status: "Live",
       year: "2026",
-      liveUrl: "https://s.pcmb.qzz.io/admin",
+      liveUrl: "https://s.pcmb.qzz.io/",
       repoUrl: "https://github.com/Nikhilatry/my-api-server",
       tech: ["Node.js", "Express", "Supabase", "Chart.js", "self-hosted server"],
       summary: "Custom Node.js REST API for short URLs with click analytics, rate limiting, and in-memory caching.",
